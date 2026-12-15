@@ -1,0 +1,15 @@
+# Shared
+pydantic>=2.5
+# Server
+fastapi>=0.110
+uvicorn[standard]>=0.27
+sqlalchemy>=2.0
+PyJWT>=2.8
+# Client (Tkinter ships with Python)
+requests>=2.31
+# Tests
+pytest>=7.4
+httpx>=0.25
+# Optional: low-latency audio
+# sounddevice>=0.4.6
+# numpy>=1.24

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reflex-training"
+version = "1.0.0"
+description = "Reflex - reaction-time training platform (desktop client + REST server)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Bingjie Li" }, { name = "Zixuan Xu" }, { name = "Yi Qing" }, { name = "Yiyu Xue" },
+]
+dependencies = ["pydantic>=2.5"]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn[standard]>=0.27", "sqlalchemy>=2.0", "PyJWT>=2.8"]
+client = ["requests>=2.31"]
+audio = ["sounddevice>=0.4.6", "numpy>=1.24"]
+postgres = ["psycopg[binary]>=3.1"]
+mysql = ["pymysql>=1.1"]
+dev = ["pytest>=7.4", "httpx>=0.25", "reflex-training[server,client]"]
+
+[project.scripts]
+reflex-server = "reflex_server.__main__:main"
+reflex-client = "reflex_client.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["reflex_common*", "reflex_server*", "reflex_client*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
